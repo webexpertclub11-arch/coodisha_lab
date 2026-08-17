@@ -32,33 +32,35 @@ const Header = () => {
           <Logo />
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className={styles.desktopNav}>
-          <ul className={styles.navList}>
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.href;
-              return (
-                <li key={link.name}>
-                  <Link 
-                    to={link.href} 
-                    className={`${styles.navLink} ${isActive ? styles.activeLink : ''}`}
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        <div className={styles.rightContainer}>
+          {/* Desktop Navigation */}
+          <nav className={styles.desktopNav}>
+            <ul className={styles.navList}>
+              {navLinks.map((link) => {
+                const isActive = location.pathname === link.href;
+                return (
+                  <li key={link.name}>
+                    <Link 
+                      to={link.href} 
+                      className={`${styles.navLink} ${isActive ? styles.activeLink : ''}`}
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-        {/* Right Action Buttons */}
-        <div className={styles.rightActions}>
-          <Link to="/contact" className={styles.loginLink}>
-            Log In
-          </Link>
-          <Link to="/contact" className="btn-pill-glow">
-            Join Now
-          </Link>
+          {/* Right Action Buttons */}
+          <div className={styles.rightActions}>
+            <Link to="/contact" className={styles.loginLink}>
+              Log In
+            </Link>
+            <Link to="/contact" className="btn-primary">
+              Sign Up
+            </Link>
+          </div>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -67,7 +69,7 @@ const Header = () => {
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
         >
-          {mobileMenuOpen ? <X size={24} color="#FFFFFF" /> : <Menu size={24} color="#FFFFFF" />}
+          {mobileMenuOpen ? <X size={24} color="#121A15" /> : <Menu size={24} color="#121A15" />}
         </button>
       </div>
 
@@ -96,11 +98,11 @@ const Header = () => {
               </Link>
               <Link 
                 to="/contact" 
-                className="btn-pill-glow"
+                className="btn-primary"
                 style={{ justifyContent: 'center', width: '100%' }}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Join Now
+                Sign Up
               </Link>
             </li>
           </ul>

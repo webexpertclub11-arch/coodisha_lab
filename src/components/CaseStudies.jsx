@@ -1,141 +1,177 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
 const projects = [
   {
     title: 'FinVault Core',
     category: 'FinTech Platform',
-    description: 'High-throughput payment orchestration engine processing 1.2M daily transactions with sub-50ms latency.',
-    tags: ['React', 'Node.js', 'PostgreSQL', 'Redis'],
-    gradient: 'linear-gradient(135deg, rgba(139, 92, 246, 0.25) 0%, rgba(59, 130, 246, 0.2) 100%)',
-    metrics: '99.99% Uptime'
+    description: 'High-throughput payment orchestration engine processing 1.2M daily transactions.',
+    image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80',
   },
   {
     title: 'NeuroScribe AI',
     category: 'GenAI SaaS',
-    description: 'Autonomous multi-agent document analysis and synthesis engine for enterprise compliance.',
-    tags: ['Next.js', 'Python', 'FastAPI', 'LangChain'],
-    gradient: 'linear-gradient(135deg, rgba(236, 72, 153, 0.25) 0%, rgba(139, 92, 246, 0.2) 100%)',
-    metrics: '10x Faster Workflows'
+    description: 'Autonomous multi-agent document analysis for enterprise compliance.',
+    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80',
   },
   {
     title: 'OmniTrack Cloud',
     category: 'Logistics ERP',
-    description: 'Real-time fleet telemetry and smart routing platform coordinating 5,000+ commercial vehicles.',
-    tags: ['TypeScript', 'Go', 'AWS', 'Docker'],
-    gradient: 'linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(244, 114, 182, 0.2) 100%)',
-    metrics: '34% Fuel Savings'
+    description: 'Real-time fleet telemetry and smart routing platform coordinating vehicles.',
+    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80',
   },
+  {
+    title: 'HealthSync Pro',
+    category: 'HealthTech Platform',
+    description: 'HIPAA-compliant telemedicine portal connecting patients with remote practitioners.',
+    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    title: 'EduNova Hub',
+    category: 'EdTech Portal',
+    description: 'Interactive learning management system supporting 50k+ concurrent students.',
+    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    title: 'Nexus CRM',
+    category: 'Enterprise CRM',
+    description: 'AI-driven customer relationship manager with predictive churn analytics.',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80',
+  }
 ];
 
 const CaseStudies = () => {
   return (
-    <section style={{ padding: '6rem 0', position: 'relative' }}>
-      <div className="container">
-        <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-          <span className="section-badge">Case Studies</span>
-          <h2 className="section-title">Proven Engineering DNA</h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            Take a look under the hood at high-impact digital products engineered and scaled by our squads.
-          </p>
+    <section style={{ backgroundColor: 'var(--bg-main)', overflow: 'hidden', paddingTop: 'var(--space-4)' }}>
+      <style>
+        {`
+          @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .marquee-container {
+            width: 100%;
+            padding: 1rem 0;
+            cursor: grab;
+            overflow: hidden;
+          }
+          .marquee-track {
+            display: flex;
+            gap: 2rem;
+            width: max-content;
+            animation: scrollMarquee 120s linear infinite;
+          }
+          .marquee-container:hover .marquee-track {
+            animation-play-state: paused;
+          }
+        `}
+      </style>
+
+      <div className="container" style={{ marginBottom: 'var(--space-6)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 'var(--space-8)' }}>
+          <motion.div
+            initial={{ opacity: 0, x: -100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.5 }}
+            transition={{ type: 'spring', stiffness: 60, damping: 20, mass: 1 }}
+          >
+            <div className="section-badge">
+              <span>Core Capabilities</span>
+            </div>
+            <h2 className="section-title" style={{ margin: 0 }}>Proven Enterprise<br/>Implementations</h2>
+          </motion.div>
+          <div style={{ display: 'none', '@media(minWidth: 768px)': { display: 'block' } }}>
+            <a href="#" className="btn-secondary">
+              View All Case Studies
+            </a>
+          </div>
         </div>
-        
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '2rem'
-        }}>
-          {projects.map((project, idx) => (
-            <motion.div 
-              key={idx} 
-              className="glass-card"
-              style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.12 }}
-            >
-              {/* Preview Graphic Area */}
-              <div style={{ 
-                height: '190px', 
-                background: project.gradient,
-                borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                padding: '1.5rem',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                position: 'relative'
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{
-                    fontSize: '0.78rem',
-                    fontWeight: '700',
-                    color: '#FFFFFF',
-                    background: 'rgba(0, 0, 0, 0.4)',
-                    padding: '0.3rem 0.8rem',
-                    borderRadius: 'var(--radius-full)',
-                    border: '1px solid rgba(255, 255, 255, 0.15)'
+
+        <div className="marquee-container">
+          <div className="marquee-track">
+            {[...projects, ...projects].map((project, idx) => (
+              <div 
+                key={idx}
+                style={{
+                  background: 'var(--bg-card)',
+                  borderRadius: 'var(--radius-xl)',
+                  border: '1px solid var(--border-subtle)',
+                  overflow: 'hidden',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  width: '397px', // Exactly 3 cards fit in 1256px container width with 2rem gaps
+                  flexShrink: 0,
+                  transition: 'transform 0.2s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-5px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                {/* Preview Graphic Area */}
+                <div style={{ 
+                  height: '220px', 
+                  backgroundColor: 'var(--bg-main)',
+                  borderBottom: '1px solid var(--border-subtle)',
+                  overflow: 'hidden'
+                }}>
+                  <img 
+                    src={project.image} 
+                    alt={project.title} 
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                </div>
+
+                {/* Card Body */}
+                <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                  <div style={{
+                    fontSize: '0.85rem',
+                    fontWeight: '600',
+                    color: 'var(--color-brand)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.05em',
+                    marginBottom: '1rem'
                   }}>
                     {project.category}
-                  </span>
+                  </div>
+                  
+                  <h3 style={{
+                    fontSize: '1.4rem',
+                    fontWeight: '600',
+                    color: 'var(--color-text-primary)',
+                    marginBottom: '0.8rem'
+                  }}>
+                    {project.title}
+                  </h3>
+                  
+                  <p style={{
+                    color: 'var(--color-text-secondary)',
+                    fontSize: '0.95rem',
+                    lineHeight: '1.6',
+                    marginBottom: '1.5rem',
+                    flex: 1
+                  }}>
+                    {project.description}
+                  </p>
+
                   <div style={{
-                    width: '36px',
-                    height: '36px',
-                    borderRadius: '50%',
-                    background: 'rgba(0, 0, 0, 0.4)',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center',
-                    border: '1px solid rgba(255, 255, 255, 0.15)'
+                    gap: '0.5rem',
+                    color: 'var(--color-primary-dark)',
+                    fontWeight: '600',
+                    fontSize: '0.95rem',
+                    marginTop: 'auto'
                   }}>
-                    <ExternalLink size={16} color="#FFFFFF" />
+                    Read Case Study <ArrowUpRight size={16} />
                   </div>
                 </div>
-
-                <div style={{
-                  fontSize: '0.88rem',
-                  fontWeight: '700',
-                  color: '#C4B5FD',
-                  letterSpacing: '0.02em'
-                }}>
-                  Impact: {project.metrics}
-                </div>
               </div>
-
-              {/* Card Body */}
-              <div style={{ padding: '1.8rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#FFFFFF', marginBottom: '0.6rem' }}>
-                  {project.title}
-                </h3>
-                <p style={{ color: '#94A3B8', fontSize: '0.94rem', lineHeight: '1.65', marginBottom: '1.5rem', flexGrow: 1 }}>
-                  {project.description}
-                </p>
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  {project.tags.map((tag, i) => (
-                    <span key={i} style={{ 
-                      fontSize: '0.78rem', 
-                      padding: '0.25rem 0.7rem', 
-                      background: 'rgba(255, 255, 255, 0.05)', 
-                      color: '#CBD5E1', 
-                      borderRadius: 'var(--radius-full)',
-                      border: '1px solid rgba(255, 255, 255, 0.08)'
-                    }}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-          <Link to="/portfolio" className="btn-pill-dark">
-            <span>View Complete Portfolio</span>
-            <ArrowRight size={16} />
-          </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

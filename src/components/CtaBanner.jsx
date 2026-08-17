@@ -1,73 +1,110 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronRight, Sparkles } from 'lucide-react';
 
 const CtaBanner = () => {
   return (
-    <section style={{ padding: '6rem 0', position: 'relative' }}>
-      <div className="container">
-        <motion.div 
-          className="glass-card"
+    <section style={{ padding: 'var(--space-12) 0', position: 'relative' }}>
+      {/* Decorative blobs for glassmorphism effect */}
+      <div style={{
+        position: 'absolute',
+        top: '20%',
+        left: '10%',
+        width: '500px',
+        height: '500px',
+        background: 'rgba(148, 163, 184, 0.13)', // Subtle slate/gray blob
+        filter: 'blur(80px)',
+        zIndex: 0,
+        pointerEvents: 'none',
+        borderRadius: '50%'
+      }} />
+      <div style={{
+        position: 'absolute',
+        bottom: '10%',
+        right: '20%',
+        width: '400px',
+        height: '400px',
+        background: 'rgba(71, 85, 105, 0.2)', // Darker slate/gray blob
+        filter: 'blur(80px)',
+        zIndex: 0,
+        pointerEvents: 'none',
+        borderRadius: '50%'
+      }} />
+
+      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+        <motion.div
           style={{
-            padding: '4.5rem 2rem',
-            textAlign: 'center',
-            background: 'linear-gradient(135deg, rgba(26, 20, 60, 0.9) 0%, rgba(13, 13, 30, 0.95) 100%)',
-            border: '1px solid rgba(139, 92, 246, 0.3)',
-            boxShadow: '0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(139, 92, 246, 0.2)',
-            position: 'relative',
-            overflow: 'hidden'
+            background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.5) 100%)', // More transparent glass
+            backdropFilter: 'blur(24px)',
+            WebkitBackdropFilter: 'blur(24px)',
+            border: '1px solid rgba(255, 255, 255, 0)',
+            borderRadius: 'var(--radius-xl)',
+            overflow: 'hidden',
+            display: 'flex',
+            flexWrap: 'wrap',
+            boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.5), 0 0 0 1px rgba(255,255,255,0.05) inset'
           }}
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
-          {/* Ambient Glows Inside Banner */}
+          {/* Left side: Text & Actions */}
           <div style={{
-            position: 'absolute',
-            top: '-50%',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: '400px',
-            height: '250px',
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(139, 92, 246, 0.35) 0%, transparent 70%)',
-            filter: 'blur(40px)',
-            pointerEvents: 'none'
-          }} />
-
-          <div style={{ position: 'relative', zIndex: 5, maxWidth: '680px', margin: '0 auto' }}>
-            <div className="section-badge" style={{ marginBottom: '1.2rem' }}>
-              <Sparkles size={14} />
-              <span>Ready When You Are</span>
+            flex: '1 1 500px',
+            padding: '3rem 3.5rem',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center'
+          }}>
+            <div style={{ marginBottom: '1rem' }}>
+              <span className="section-badge" style={{ background: '#FFFFFF', margin: 0 }}>
+                Start Building Today
+              </span>
             </div>
 
             <h2 style={{
-              fontSize: 'clamp(2.2rem, 4vw, 3.2rem)',
-              fontWeight: '800',
-              fontFamily: 'var(--font-display)',
+              fontSize: 'clamp(1.75rem, 3vw, 2.25rem)',
               color: '#FFFFFF',
-              letterSpacing: '-0.03em',
-              lineHeight: '1.15',
-              marginBottom: '1.2rem'
+              marginBottom: '1rem',
+              fontWeight: '500',
+              lineHeight: '1.2'
             }}>
-              Ready to Unlock Top Engineering Talent?
+              Ready to unlock top-tier engineering talent?
             </h2>
 
             <p style={{
-              fontSize: '1.1rem',
-              color: '#CBD5E1',
-              lineHeight: '1.7',
-              marginBottom: '2.5rem'
+              color: 'rgba(255, 255, 255, 0.8)',
+              fontSize: '1rem',
+              lineHeight: '1.5',
+              marginBottom: '1.5rem',
+              maxWidth: '480px'
             }}>
-              Deploy your custom web platform, AI software, or operational portal in just 7 days.
+              Join innovative enterprises scaling their digital products with Codisha Labs' elite development teams.
             </p>
 
-            <Link to="/contact" className="btn-pill-glow" style={{ padding: '0.85rem 2.2rem', fontSize: '1rem' }}>
-              <span>Start Your Project</span>
-              <ChevronRight size={18} />
-            </Link>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+              <a href="#" className="btn-secondary" style={{ padding: '0.8rem 1.5rem', fontSize: '0.95rem' }}>
+                Schedule a Consultation
+              </a>
+              <a href="#" className="btn-primary" style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.2)', padding: '0.8rem 1.5rem', fontSize: '0.95rem' }}>
+                View Pricing
+              </a>
+            </div>
+          </div>
+
+          {/* Right side: Abstract Graphic */}
+          <div style={{
+            flex: '1 1 450px',
+            minHeight: '250px',
+            backgroundColor: 'transparent',
+            overflow: 'hidden',
+            position: 'relative'
+          }}>
+            <img
+              src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
+              alt="Unlock Top Talent"
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
           </div>
         </motion.div>
       </div>

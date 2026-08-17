@@ -24,9 +24,9 @@ const ContactPage = () => {
 
       <section style={{ padding: '0 0 6rem 0' }}>
         <div className="container" style={{ maxWidth: '1000px' }}>
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', 
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
             gap: '2.5rem',
             alignItems: 'start',
           }}>
@@ -56,83 +56,83 @@ const ContactPage = () => {
                   </h3>
 
                   <div style={{ marginBottom: '1.4rem' }}>
-                    <label style={{ 
-                      display: 'block', 
-                      marginBottom: '0.5rem', 
-                      color: '#E2E8F0', 
-                      fontWeight: '600', 
-                      fontSize: '0.9rem' 
+                    <label style={{
+                      display: 'block',
+                      marginBottom: '0.5rem',
+                      color: '#E2E8F0',
+                      fontWeight: '600',
+                      fontSize: '0.9rem'
                     }}>
                       Your Name
                     </label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       required
                       placeholder="e.g. David Vance"
-                      style={{ 
-                        width: '100%', 
-                        padding: '0.85rem 1.1rem', 
-                        background: 'rgba(255, 255, 255, 0.04)', 
-                        border: '1px solid rgba(255, 255, 255, 0.12)', 
-                        borderRadius: 'var(--radius-md)', 
+                      style={{
+                        width: '100%',
+                        padding: '0.85rem 1.1rem',
+                        background: 'rgba(255, 255, 255, 0.04)',
+                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                        borderRadius: 'var(--radius-md)',
                         color: '#FFFFFF',
                         fontSize: '0.95rem',
                         fontFamily: 'var(--font-sans)',
                         outline: 'none',
                         transition: 'border-color 0.2s',
-                      }} 
+                      }}
                     />
                   </div>
 
                   <div style={{ marginBottom: '1.4rem' }}>
-                    <label style={{ 
-                      display: 'block', 
-                      marginBottom: '0.5rem', 
-                      color: '#E2E8F0', 
-                      fontWeight: '600', 
-                      fontSize: '0.9rem' 
+                    <label style={{
+                      display: 'block',
+                      marginBottom: '0.5rem',
+                      color: '#E2E8F0',
+                      fontWeight: '600',
+                      fontSize: '0.9rem'
                     }}>
                       Email Address
                     </label>
-                    <input 
-                      type="email" 
+                    <input
+                      type="email"
                       required
                       placeholder="you@company.com"
-                      style={{ 
-                        width: '100%', 
-                        padding: '0.85rem 1.1rem', 
-                        background: 'rgba(255, 255, 255, 0.04)', 
-                        border: '1px solid rgba(255, 255, 255, 0.12)', 
-                        borderRadius: 'var(--radius-md)', 
+                      style={{
+                        width: '100%',
+                        padding: '0.85rem 1.1rem',
+                        background: 'rgba(255, 255, 255, 0.04)',
+                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                        borderRadius: 'var(--radius-md)',
                         color: '#FFFFFF',
                         fontSize: '0.95rem',
                         fontFamily: 'var(--font-sans)',
                         outline: 'none',
                         transition: 'border-color 0.2s',
-                      }} 
+                      }}
                     />
                   </div>
 
                   <div style={{ marginBottom: '1.8rem' }}>
-                    <label style={{ 
-                      display: 'block', 
-                      marginBottom: '0.5rem', 
-                      color: '#E2E8F0', 
-                      fontWeight: '600', 
-                      fontSize: '0.9rem' 
+                    <label style={{
+                      display: 'block',
+                      marginBottom: '0.5rem',
+                      color: '#E2E8F0',
+                      fontWeight: '600',
+                      fontSize: '0.9rem'
                     }}>
                       Project Scope & Timeline
                     </label>
-                    <textarea 
-                      rows="4" 
+                    <textarea
+                      rows="4"
                       required
                       placeholder="Tell us what you're building (e.g., custom AI dashboard, full-stack MVP, 7-day deployment)..."
-                      style={{ 
-                        width: '100%', 
-                        padding: '0.85rem 1.1rem', 
-                        background: 'rgba(255, 255, 255, 0.04)', 
-                        border: '1px solid rgba(255, 255, 255, 0.12)', 
-                        borderRadius: 'var(--radius-md)', 
+                      style={{
+                        width: '100%',
+                        padding: '0.85rem 1.1rem',
+                        background: 'rgba(255, 255, 255, 0.04)',
+                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                        borderRadius: 'var(--radius-md)',
                         color: '#FFFFFF',
                         fontSize: '0.95rem',
                         fontFamily: 'var(--font-sans)',
@@ -143,11 +143,11 @@ const ContactPage = () => {
                     ></textarea>
                   </div>
 
-                  <button 
-                    type="submit" 
+                  <button
+                    type="submit"
                     className="btn-pill-glow"
-                    style={{ 
-                      width: '100%', 
+                    style={{
+                      width: '100%',
                       justifyContent: 'center',
                       padding: '0.9rem 1.5rem',
                       fontSize: '1rem'

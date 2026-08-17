@@ -1,34 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
-  /* ─── Ambient Luxury Color Palette (Matching Reference) ─── */
-  --bg-dark: #070716;
-  --bg-deep: #050510;
-  --bg-card: rgba(20, 20, 42, 0.65);
-  --bg-card-hover: rgba(30, 30, 60, 0.85);
-  --bg-card-solid: #0e0e24;
-
-  /* ─── Accent & Ambient Lighting Colors ─── */
-  --color-purple: #8B5CF6;
-  --color-purple-dark: #6D28D9;
-  --color-indigo: #4F46E5;
-  --color-violet-glow: rgba(139, 92, 246, 0.35);
-  --color-amber-glow: rgba(251, 191, 36, 0.25);
-  --color-pink-glow: rgba(244, 114, 182, 0.3);
-  --color-blue-glow: rgba(59, 130, 246, 0.3);
-
+  /* ─── AgroControl SaaS Light Color Palette ─── */
+  --bg-main: #FAFAFA; /* Off-white page background */
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F3F4F6;
+  --bg-accent-light: #F1F5F9;
+  
   /* ─── Text Colors ─── */
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #CBD5E1;
-  --color-text-muted: #94A3B8;
-  --color-text-accent: #C4B5FD;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748B;
+  --color-text-accent: #0284C7;
 
+  /* ─── Accents & Buttons ─── */
+  --color-primary-dark: #1A251E;
+  --color-primary-dark-hover: #121A15;
+  --color-brand: #7AB88A; /* A soft green seen in illustrations */
+  
   /* ─── Borders & Dividers ─── */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.15);
-  --border-glow: rgba(139, 92, 246, 0.4);
+  --border-subtle: #E8EDE9;
+  --border-medium: #D1DED4;
 
   /* ─── Typography ─── */
-  --font-sans: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Inter', sans-serif;
 
   /* ─── Spacings ─── */
   --space-1: 0.25rem;
@@ -40,20 +36,19 @@
   --space-8: 3rem;
   --space-12: 5rem;
   --space-16: 7rem;
+  --space-20: 10rem;
 
   /* ─── Radii ─── */
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
   --radius-full: 9999px;
 
   /* ─── Shadows ─── */
-  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.3);
-  --shadow-card: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
-  --shadow-glow-purple: 0 0 30px rgba(139, 92, 246, 0.35);
-  --shadow-glow-amber: 0 0 30px rgba(251, 191, 36, 0.3);
-  --shadow-glow-pink: 0 0 30px rgba(244, 114, 182, 0.35);
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.04);
+  --shadow-button: 0 4px 12px rgba(26, 37, 30, 0.15);
 }
 
 *,
@@ -66,14 +61,13 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--bg-dark);
+  background-color: var(--bg-main);
   color: var(--color-text-primary);
-  line-height: 1.6;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -81,33 +75,12 @@ body {
   min-height: 100vh;
 }
 
-/* ─── Global Ambient Mesh Lighting Background ─── */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: -1;
-  background: 
-    /* Top Left Warm Amber Sunrise Aura */
-    radial-gradient(circle 600px at 5% 10%, rgba(253, 224, 71, 0.18) 0%, rgba(251, 146, 60, 0.14) 30%, rgba(244, 114, 182, 0.08) 60%, transparent 80%),
-    /* Center/Top Radiant Purple Glow */
-    radial-gradient(circle 850px at 60% 15%, rgba(139, 92, 246, 0.32) 0%, rgba(109, 40, 217, 0.22) 40%, rgba(79, 70, 229, 0.12) 65%, transparent 85%),
-    /* Center Subtle Indigo Accent */
-    radial-gradient(circle 700px at 80% 50%, rgba(59, 130, 246, 0.12) 0%, transparent 70%),
-    /* Base Deep Midnight */
-    linear-gradient(180deg, #090918 0%, #060613 100%);
-}
-
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   color: var(--color-text-primary);
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
 a {
@@ -125,7 +98,7 @@ button {
 
 /* ─── Global Container ─── */
 .container {
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 0 var(--space-6);
 }
@@ -136,150 +109,97 @@ button {
   }
 }
 
-/* ─── Sleek Pill Button Styles ─── */
-.btn-pill-dark {
+/* ─── Button Styles ─── */
+.btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 1.6rem;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.75rem;
   border-radius: var(--radius-full);
-  background: #0d0d1e;
+  background: var(--color-primary-dark);
   color: #FFFFFF;
   font-size: 0.95rem;
-  font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  font-weight: 500;
+  box-shadow: var(--shadow-button);
+  transition: all 0.2s ease;
 }
 
-.btn-pill-dark:hover {
-  background: #15152e;
-  border-color: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(139, 92, 246, 0.25);
+.btn-primary:hover {
+  background: var(--color-primary-dark-hover);
+  transform: translateY(-1px);
 }
 
-.btn-pill-glow {
+.btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.5rem;
+  padding: 0.8rem 1.75rem;
   border-radius: var(--radius-full);
-  background: linear-gradient(135deg, #181534 0%, #110e28 100%);
-  color: #FFFFFF;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border: 1px solid rgba(167, 139, 250, 0.45);
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2);
-  transition: all 0.3s ease;
+  background: #FFFFFF;
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 1px solid var(--border-medium);
+  box-shadow: var(--shadow-subtle);
+  transition: all 0.2s ease;
 }
 
-.btn-pill-glow:hover {
-  background: linear-gradient(135deg, #231f4a 0%, #17133a 100%);
-  border-color: rgba(196, 181, 253, 0.7);
-  box-shadow: 0 0 30px rgba(139, 92, 246, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
+.btn-secondary:hover {
+  background: var(--bg-accent-light);
+  border-color: var(--border-subtle);
 }
 
-/* ─── Collaborative Cursor Badge (Reference Feature) ─── */
-.cursor-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  background: #8B5CF6;
-  color: #FFFFFF;
-  border-radius: var(--radius-full);
-  font-size: 0.82rem;
-  font-weight: 600;
-  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.5);
-  position: relative;
-  animation: gentleFloat 4s ease-in-out infinite;
-}
-
-.cursor-badge::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: 12px;
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-bottom: 7px solid #8B5CF6;
-}
-
-@keyframes gentleFloat {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-5px) rotate(-1deg); }
-}
-
-/* ─── Section Header Utilities ─── */
+/* ─── Section Utilities ─── */
 .section-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.9rem;
-  background: rgba(139, 92, 246, 0.12);
-  color: #C4B5FD;
-  border: 1px solid rgba(139, 92, 246, 0.25);
+  padding: 0.4rem 1rem;
+  background: var(--bg-card);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-full);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: var(--space-4);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: var(--space-5);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.section-badge .badge-icon {
+  color: var(--color-brand);
+  font-size: 1.1em;
 }
 
 .section-title {
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-size: clamp(2.5rem, 4.5vw, 4.2rem);
   margin-bottom: var(--space-4);
   color: var(--color-text-primary);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.04em;
+  font-weight: 500;
 }
 
 .section-subtitle {
   font-size: 1.15rem;
   color: var(--color-text-secondary);
-  line-height: 1.7;
-  max-width: 650px;
+  line-height: 1.6;
+  max-width: 600px;
 }
 
-/* ─── Glass Cards ─── */
-.glass-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+/* ─── Generic Layouts ─── */
+section {
+  padding: var(--space-16) 0;
 }
 
-.glass-card:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-medium);
-  transform: translateY(-5px);
-  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 0 25px rgba(139, 92, 246, 0.15);
-}
-
-/* ─── Inner Page Header ─── */
-.page-header {
-  padding: var(--space-16) 0 var(--space-12);
+.text-center {
   text-align: center;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.page-header h1 {
-  font-size: clamp(2.6rem, 5vw, 4rem);
-  letter-spacing: -0.03em;
-  margin-bottom: var(--space-4);
-}
-
-.page-header p {
-  font-size: 1.2rem;
-  color: var(--color-text-secondary);
-  max-width: 680px;
-  margin: 0 auto;
-  line-height: 1.7;
-}
+/* Hide Spline watermark logo */
+.spline-wrapper a { display: none !important; }
+.spline-wrapper #logo { display: none !important; }
+.spline-watermark { display: none !important; }

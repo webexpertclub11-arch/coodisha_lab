@@ -55,10 +55,10 @@ const AboutPage = () => {
             </p>
           </div>
 
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', 
-            gap: '1.8rem' 
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: '1.8rem'
           }}>
             {values.map((val, idx) => (
               <motion.div
@@ -76,6 +76,7 @@ const AboutPage = () => {
                   justifyContent: 'center',
                   width: '54px',
                   height: '54px',
+                  color: 'var(--color-text-primary)',
                   borderRadius: 'var(--radius-md)',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -83,7 +84,7 @@ const AboutPage = () => {
                 }}>
                   {val.icon}
                 </div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: '700', marginBottom: '0.6rem', color: '#FFFFFF' }}>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: '700', marginBottom: '0.6rem', color: 'var(--color-text-primary)' }}>
                   {val.title}
                 </h3>
                 <p style={{ color: '#94A3B8', lineHeight: '1.65', fontSize: '0.94rem' }}>
@@ -127,7 +128,7 @@ const AboutPage = () => {
                   {item.year}
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#FFFFFF', marginBottom: '0.4rem' }}>
+                  <h4 style={{ fontSize: '1.15rem', fontWeight: '700', color: 'var(--color-text-primary)', marginBottom: '0.4rem' }}>
                     {item.title}
                   </h4>
                   <p style={{ color: '#94A3B8', fontSize: '0.94rem', lineHeight: '1.65' }}>

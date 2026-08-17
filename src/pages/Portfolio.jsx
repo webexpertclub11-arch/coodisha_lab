@@ -68,10 +68,10 @@ const PortfolioPage = () => {
 
       <section style={{ padding: '0 0 6rem 0' }}>
         <div className="container">
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', 
-            gap: '2rem' 
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+            gap: '2rem'
           }}>
             {projects.map((project, idx) => (
               <motion.div

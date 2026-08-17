@@ -1,138 +1,188 @@
 .footer {
-  background-color: #060613;
-  padding: 5rem 0 2.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  position: relative;
+  background-color: var(--bg-main);
+  padding: var(--space-12) 0 0 0;
+  border-top: 1px solid var(--border-subtle);
+  overflow: hidden;
 }
 
 .footerContainer {
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
 }
 
 .topSection {
   display: flex;
   flex-wrap: wrap;
+  gap: 4rem;
   justify-content: space-between;
-  gap: 3rem;
+  margin-bottom: var(--space-8);
 }
 
 .brandInfo {
-  max-width: 380px;
+  flex: 1 1 300px;
+  max-width: 400px;
 }
 
 .tagline {
-  color: #94A3B8;
-  margin-top: 1.2rem;
-  line-height: 1.7;
-  font-size: 0.94rem;
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 1.5rem 0;
 }
 
 .socialLinks {
   display: flex;
-  gap: 0.8rem;
-  margin-top: 1.8rem;
+  gap: 1rem;
 }
 
 .socialIcon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  color: #CBD5E1;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.25s ease;
+  border: 1px solid var(--border-medium);
+  color: var(--color-text-primary);
+  transition: all 0.2s ease;
 }
 
 .socialIcon:hover {
-  background: #8B5CF6;
+  background-color: var(--color-text-primary);
   color: #FFFFFF;
-  border-color: #8B5CF6;
-  box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
-  transform: translateY(-2px);
 }
 
 .linksGrid {
+  flex: 2 1 500px;
   display: flex;
   flex-wrap: wrap;
-  gap: 4rem;
+  gap: 3rem;
+  justify-content: space-between;
+}
+
+.linkColumn {
+  min-width: 150px;
 }
 
 .columnTitle {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #FFFFFF;
-  margin-bottom: 1.2rem;
-  letter-spacing: -0.01em;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 1.5rem;
 }
 
 .linkList {
   list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
 .linkList a {
-  color: #94A3B8;
-  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
   transition: color 0.2s ease;
 }
 
 .linkList a:hover {
-  color: #C4B5FD;
-}
-
-.contactList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.contactList li {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: #94A3B8;
-  font-size: 0.92rem;
-}
-
-.icon {
-  color: #A78BFA;
-  flex-shrink: 0;
+  color: var(--color-brand);
 }
 
 .bottomSection {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .copyright {
-  color: #64748B;
-  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
 }
 
 .legalLinks {
   display: flex;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .legalLinks a {
-  color: #64748B;
-  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
   transition: color 0.2s ease;
 }
 
 .legalLinks a:hover {
-  color: #CBD5E1;
+  color: var(--color-text-primary);
+}
+
+/* ─── Giant Brand Text ─── */
+.giantLogoContainer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-4);
+}
+
+.giantLogo {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(2rem, 12.5vw, 400px);
+  font-weight: 800;
+  font-family: var(--font-display);
+  line-height: 1;
+  padding-right: 0.15em; /* Prevents glyph bounding box clipping */
+  color: var(--bg-accent-light);
+  /* Acts as the faint watermark */
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+}
+
+/* The gradient hover state */
+.giantLogo::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  padding-right: 0.15em; /* Match parent padding to prevent clipping */
+  box-sizing: border-box;
+  background: linear-gradient(90deg, #13285c 0%, #577ac576 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.giantLogo:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .topSection {
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .linksGrid {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .bottomSection {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
 }

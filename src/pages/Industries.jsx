@@ -50,10 +50,10 @@ const IndustriesPage = () => {
 
       <section style={{ padding: '0 0 6rem 0' }}>
         <div className="container">
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
-            gap: '1.8rem' 
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '1.8rem'
           }}>
             {industries.map((industry, idx) => (
               <motion.div

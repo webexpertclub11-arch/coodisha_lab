@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Phone } from 'lucide-react';
 import { FaGithub, FaTwitter, FaLinkedin } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
@@ -12,57 +11,52 @@ const Footer = () => {
       <div className={`container ${styles.footerContainer}`}>
         
         <div className={styles.topSection}>
-          <motion.div 
-            className={styles.brandInfo}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
+          <div className={styles.brandInfo}>
             <Logo />
             <p className={styles.tagline}>
-              Rooted in Odisha, built for the world. We deploy top engineering talent to build scalable web ecosystems, AI products, and bespoke enterprise architectures.
+              Replace fragmented processes with one structured engineering pipeline built for modern growth.
             </p>
             <div className={styles.socialLinks}>
               <a href="#" className={styles.socialIcon} aria-label="Twitter">
-                <FaTwitter size={16} />
+                <FaTwitter size={18} />
               </a>
               <a href="#" className={styles.socialIcon} aria-label="LinkedIn">
-                <FaLinkedin size={16} />
+                <FaLinkedin size={18} />
               </a>
               <a href="#" className={styles.socialIcon} aria-label="GitHub">
-                <FaGithub size={16} />
+                <FaGithub size={18} />
               </a>
             </div>
-          </motion.div>
+          </div>
 
           <div className={styles.linksGrid}>
             <div className={styles.linkColumn}>
-              <h4 className={styles.columnTitle}>Navigation</h4>
+              <h4 className={styles.columnTitle}>Solutions</h4>
               <ul className={styles.linkList}>
-                <li><Link to="/services">Solutions</Link></li>
-                <li><Link to="/portfolio">Portfolio</Link></li>
-                <li><Link to="/industries">Industries</Link></li>
+                <li><Link to="/services">Web Ecosystems</Link></li>
+                <li><Link to="/services">AI & Machine Learning</Link></li>
+                <li><Link to="/services">Custom Dashboards</Link></li>
+                <li><Link to="/services">Cloud & DevOps</Link></li>
+              </ul>
+            </div>
+
+            <div className={styles.linkColumn}>
+              <h4 className={styles.columnTitle}>Company</h4>
+              <ul className={styles.linkList}>
                 <li><Link to="/about">About Us</Link></li>
+                <li><Link to="/portfolio">Case Studies</Link></li>
+                <li><Link to="/industries">Industries</Link></li>
                 <li><Link to="/careers">Careers</Link></li>
               </ul>
             </div>
 
             <div className={styles.linkColumn}>
-              <h4 className={styles.columnTitle}>Contact</h4>
-              <ul className={styles.contactList}>
-                <li>
-                  <MapPin size={16} className={styles.icon} />
-                  <span>Bhubaneswar, Odisha, India</span>
-                </li>
-                <li>
-                  <Mail size={16} className={styles.icon} />
-                  <span>hello@codishalabs.com</span>
-                </li>
-                <li>
-                  <Phone size={16} className={styles.icon} />
-                  <span>+91 98765 43210</span>
-                </li>
+              <h4 className={styles.columnTitle}>Resources</h4>
+              <ul className={styles.linkList}>
+                <li><Link to="/contact">Contact Sales</Link></li>
+                <li><Link to="#">Documentation</Link></li>
+                <li><Link to="#">Support</Link></li>
+                <li><Link to="#">System Status</Link></li>
               </ul>
             </div>
           </div>
@@ -75,10 +69,14 @@ const Footer = () => {
           <div className={styles.legalLinks}>
             <a href="#">Privacy Policy</a>
             <a href="#">Terms of Service</a>
-            <a href="#">Security</a>
           </div>
         </div>
         
+      </div>
+      
+      {/* Giant Logo Full Width */}
+      <div className={styles.giantLogoContainer}>
+        <span className={styles.giantLogo} data-text="Coodisha Labs">Coodisha Labs</span>
       </div>
     </footer>
   );

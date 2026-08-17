@@ -57,10 +57,10 @@ const ServicesPage = () => {
 
       <section style={{ padding: '0 0 6rem 0' }}>
         <div className="container">
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', 
-            gap: '1.8rem' 
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+            gap: '1.8rem'
           }}>
             {allServices.map((service, idx) => (
               <motion.div
@@ -72,11 +72,11 @@ const ServicesPage = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
               >
-                <div style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  gap: '1.2rem', 
-                  marginBottom: '1.2rem' 
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '1.2rem',
+                  marginBottom: '1.2rem'
                 }}>
                   <div style={{
                     display: 'flex',
@@ -94,9 +94,9 @@ const ServicesPage = () => {
                     {service.title}
                   </h3>
                 </div>
-                <p style={{ 
-                  color: '#94A3B8', 
-                  lineHeight: '1.7', 
+                <p style={{
+                  color: '#94A3B8',
+                  lineHeight: '1.7',
                   marginBottom: '1.5rem',
                   fontSize: '0.95rem',
                   minHeight: '65px'

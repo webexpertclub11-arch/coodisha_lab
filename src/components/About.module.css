@@ -21,28 +21,39 @@
   gap: 1.8rem;
 }
 
+.glassCard {
+  /* Class to target for hover effects */
+}
+
 .iconContainer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 1.3rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 1.5rem;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.3);
+  transition: all 0.3s ease;
+}
+
+.glassCard:hover .iconContainer {
+  background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.05));
+  box-shadow: inset 0 2px 15px rgba(255,255,255,0.8), 0 0 20px rgba(255,255,255,0.4);
+  transform: scale(1.05);
 }
 
 .cardTitle {
   font-size: 1.18rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: #FFFFFF; /* Reverted to white for visionOS dark material */
   margin-bottom: 0.6rem;
 }
 
 .cardDescription {
-  color: #94A3B8;
+  color: rgba(255, 255, 255, 0.7); /* Reverted to light grey */
   line-height: 1.65;
   font-size: 0.94rem;
 }

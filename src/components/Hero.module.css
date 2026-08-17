@@ -1,429 +1,107 @@
 .heroSection {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-6);
   position: relative;
-  min-height: 100vh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-top: 6rem;
-  padding-bottom: 2rem;
-  overflow: hidden;
-}
-
-/* ─── Ambient Glow Layers ─── */
-.ambientAuraTopLeft {
-  position: absolute;
-  top: -80px;
-  left: -80px;
-  width: 550px;
-  height: 550px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(254, 240, 138, 0.22) 0%, rgba(251, 146, 60, 0.16) 35%, rgba(244, 114, 182, 0.09) 65%, transparent 80%);
-  filter: blur(50px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ambientAuraCenter {
-  position: absolute;
-  top: 10%;
-  left: 35%;
-  width: 750px;
-  height: 750px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.35) 0%, rgba(109, 40, 217, 0.22) 40%, rgba(79, 70, 229, 0.1) 70%, transparent 85%);
-  filter: blur(60px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ─── Hero Container ─── */
-.heroContainer {
-  position: relative;
-  z-index: 10;
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
   align-items: center;
-  gap: 3rem;
-  padding-top: 2rem;
-  padding-bottom: 4rem;
-  min-height: calc(100vh - 160px);
 }
 
-@media (max-width: 980px) {
-  .heroContainer {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 4rem;
-    padding-top: 3rem;
-  }
+.heroContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
 }
 
-/* ─── Left Column: Headline & Action ─── */
-.leftColumn {
-  max-width: 580px;
-}
-
-@media (max-width: 980px) {
-  .leftColumn {
-    max-width: 100%;
-    margin: 0 auto;
-  }
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  max-width: 100%;
 }
 
 .mainTitle {
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 4.2vw, 4.4rem);
-  font-weight: 700;
-  line-height: 1.08;
-  color: #FFFFFF;
-  letter-spacing: -0.035em;
-  margin-bottom: 2.2rem;
+  font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin-bottom: var(--space-4);
 }
 
-.titleSub {
-  color: rgba(255, 255, 255, 0.95);
-  font-weight: 600;
+.subtitle {
+  font-size: 1.15rem;
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-5);
+  line-height: 1.6;
 }
 
 .actionRow {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 1.8rem;
+  gap: 1rem;
+  justify-content: flex-start;
 }
 
-@media (max-width: 980px) {
+.playIcon {
+  color: var(--color-text-primary);
+}
+
+.mockupPlaceholder {
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+}
+
+
+
+.placeholderText {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  font-weight: 500;
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 992px) {
+  .heroContainer {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .heroContent {
+    align-items: center;
+    text-align: center;
+  }
+  
   .actionRow {
     justify-content: center;
   }
-}
-
-/* ─── Collaborative Cursor Badge ─── */
-.cursorWrapper {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  position: relative;
-  margin-left: 5rem;
-  animation: cursorFloat 5s ease-in-out infinite;
-}
-
-@media (max-width: 980px) {
-  .cursorWrapper {
-    margin-left: 0;
+  
+  .heroSection {
+    padding-top: var(--space-16);
   }
-}
-
-.cursorSvg {
-  filter: drop-shadow(0 2px 8px rgba(139, 92, 246, 0.6));
-}
-
-.cursorTag {
-  background: #8B5CF6;
-  color: #FFFFFF;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 0.3rem 0.8rem;
-  border-radius: var(--radius-full);
-  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.6);
-  letter-spacing: 0.02em;
-}
-
-@keyframes cursorFloat {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(6px, -8px); }
-}
-
-/* ─── Right Column: Concentric Circular Orbit Radar ─── */
-.rightColumn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  width: 100%;
-}
-
-.orbitStage {
-  position: relative;
-  width: 540px;
-  height: 540px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-@media (max-width: 580px) {
-  .orbitStage {
-    transform: scale(0.68);
-    transform-origin: center center;
-    margin: -40px 0;
+  
+  .actionRow {
+    flex-direction: column;
+    width: 100%;
   }
-}
-
-/* ─── Static Radar Guide Rings ─── */
-.staticRing {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.guideRing1 {
-  width: 210px;
-  height: 210px;
-  border: 1px dashed rgba(255, 255, 255, 0.12);
-}
-
-.guideRing2 {
-  width: 350px;
-  height: 350px;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-}
-
-.guideRing3 {
-  width: 500px;
-  height: 500px;
-  border: 1px dashed rgba(255, 255, 255, 0.07);
-}
-
-/* ─── Central Metric In Orbit Center ─── */
-.centralMetric {
-  position: absolute;
-  text-align: center;
-  z-index: 10;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(14, 14, 35, 0.95) 0%, rgba(9, 9, 24, 0.6) 80%, transparent 100%);
-  padding: 1rem 1.5rem;
-  border-radius: 50%;
-}
-
-.metricNumber {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 3.8vw, 3rem);
-  font-weight: 800;
-  color: #FFFFFF;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #FFFFFF 30%, #C4B5FD 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.metricLabel {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.7);
-  font-weight: 600;
-  margin-top: 0.35rem;
-  letter-spacing: 0.02em;
-}
-
-/* ─── Rotating Orbit Tracks ─── */
-.orbitTrack {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-/* Inner Track (Clockwise 36s) */
-.innerTrack {
-  width: 210px;
-  height: 210px;
-  animation: rotateClockwise 36s linear infinite;
-}
-
-/* Middle Track (Counter-Clockwise 48s) */
-.middleTrack {
-  width: 350px;
-  height: 350px;
-  animation: rotateCounterClockwise 48s linear infinite;
-}
-
-/* Outer Track (Clockwise 64s) */
-.outerTrack {
-  width: 500px;
-  height: 500px;
-  animation: rotateClockwise 64s linear infinite;
-}
-
-/* Pause animation on hover */
-.orbitStage:hover .innerTrack,
-.orbitStage:hover .middleTrack,
-.orbitStage:hover .outerTrack,
-.orbitStage:hover .counterInner,
-.orbitStage:hover .counterMiddle,
-.orbitStage:hover .counterOuter {
-  animation-play-state: paused;
-}
-
-/* ─── Node Positioners (Centered on Orbit Track) ─── */
-.nodePositioner {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  margin-top: -24px;
-  margin-left: -24px;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ─── Tech Stack Icon Node ─── */
-.techNode {
-  width: 50px;
-  height: 50px;
-  border-radius: var(--radius-md);
-  background: #0b0c20;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  pointer-events: auto;
-  position: relative;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-  z-index: 20;
-}
-
-.techNode:hover {
-  transform: scale(1.25) !important;
-  border-color: rgba(255, 255, 255, 0.4);
-  z-index: 50;
-}
-
-/* Counter-rotations so logos always remain upright */
-.counterInner {
-  animation: counterRotateClockwise 36s linear infinite;
-}
-
-.counterMiddle {
-  animation: counterRotateCounterClockwise 48s linear infinite;
-}
-
-.counterOuter {
-  animation: counterRotateClockwise 64s linear infinite;
-}
-
-/* ─── Rotation Keyframes ─── */
-@keyframes rotateClockwise {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
+  
+  .actionRow a {
+    width: 100%;
   }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
+
+  .mockupPlaceholder {
+    height: 350px;
   }
-}
-
-@keyframes rotateCounterClockwise {
-  from {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-}
-
-@keyframes counterRotateClockwise {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-@keyframes counterRotateCounterClockwise {
-  from {
-    transform: rotate(-360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-/* ─── Tech Tooltip On Hover ─── */
-.techTooltip {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
-  background: rgba(14, 14, 35, 0.96);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 0.4rem 0.8rem;
-  border-radius: 8px;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: all 0.22s ease;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-  z-index: 100;
-}
-
-.techNode:hover .techTooltip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.tooltipName {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #FFFFFF;
-}
-
-.tooltipRole {
-  font-size: 0.72rem;
-  color: #C4B5FD;
-}
-
-/* ─── Bottom Partner Logo Ticker ─── */
-.partnerTicker {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.tickerContainer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 2rem;
-}
-
-@media (max-width: 768px) {
-  .tickerContainer {
-    justify-content: center;
-    gap: 1.8rem;
-  }
-}
-
-.partnerItem {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  opacity: 0.65;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.partnerItem:hover {
-  opacity: 1;
-  transform: translateY(-2px);
-}
-
-.partnerIcon {
-  font-size: 1.1rem;
-  color: #C4B5FD;
-}
-
-.partnerName {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #FFFFFF;
 }
