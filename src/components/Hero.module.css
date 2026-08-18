@@ -1,8 +1,10 @@
 .heroSection {
-  padding-top: var(--space-16);
-  padding-bottom: var(--space-6);
+  padding-top: clamp(var(--space-4), 4vw, var(--space-8));
+  /* Layout already clears navbar */
+  padding-bottom: clamp(var(--space-4), 5vw, var(--space-8));
   position: relative;
   overflow: hidden;
+  max-width: 100vw;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -25,7 +27,7 @@
 }
 
 .mainTitle {
-  font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
   font-weight: 500;
   color: var(--color-text-primary);
   line-height: 1.1;
@@ -34,9 +36,9 @@
 }
 
 .subtitle {
-  font-size: 1.15rem;
+  font-size: clamp(1rem, 2vw, 1.15rem);
   color: var(--color-text-secondary);
-  margin: 0 0 var(--space-5);
+  margin: 0 0 clamp(var(--space-4), 3vw, var(--space-5));
   line-height: 1.6;
 }
 
@@ -58,7 +60,8 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  overflow: visible;
+  overflow: hidden;
+  /* Clip Spline canvas to prevent horizontal scroll */
 }
 
 
@@ -73,35 +76,129 @@
   z-index: 10;
 }
 
-@media (max-width: 992px) {
+/* Badge & title visibility control */
+.badgeMobile {
+  display: none;
+}
+
+.badgeDesktop {
+  display: inline-flex;
+}
+
+.titleMobile {
+  display: none;
+}
+
+.titleDesktop {
+  display: block;
+}
+
+@media (max-width: 1024px) {
   .heroContainer {
-    grid-template-columns: 1fr;
-    text-align: center;
+    gap: var(--space-4);
   }
-  
-  .heroContent {
-    align-items: center;
-    text-align: center;
-  }
-  
-  .actionRow {
-    justify-content: center;
-  }
-  
+}
+
+@media (max-width: 768px) {
   .heroSection {
-    padding-top: var(--space-16);
-  }
-  
-  .actionRow {
-    flex-direction: column;
-    width: 100%;
-  }
-  
-  .actionRow a {
+    padding-top: 1rem;
+    /* Layout already adds 72px for navbar */
+    padding-bottom: var(--space-6);
+    overflow-x: hidden;
     width: 100%;
   }
 
+  .heroContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+  }
+
+  /* Mobile badge: order 1, above robot */
+  .badgeMobile {
+    display: inline-flex;
+    order: 1;
+    margin: 0 auto 0.5rem;
+  }
+
+  /* Mobile title: order 2, above robot */
+  .titleMobile {
+    display: block;
+    order: 2;
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    text-align: center;
+    color: var(--color-text-primary);
+    padding: 0 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Desktop badge/title hidden on mobile */
+  .badgeDesktop {
+    display: none;
+  }
+
+  .titleDesktop {
+    display: none;
+  }
+
   .mockupPlaceholder {
-    height: 350px;
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    height: clamp(300px, 50vh, 420px);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .heroContent {
+    order: 4;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    padding: 0 1rem;
+    box-sizing: border-box;
+  }
+
+  .heroBadge {
+    align-self: center;
+  }
+
+  .mainTitle {
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+    max-width: 100%;
+  }
+
+  .actionRow {
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .actionRow a,
+  .actionRow button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainTitle {
+    font-size: clamp(1.75rem, 7.5vw, 2.2rem);
+  }
+
+  .mockupPlaceholder {
+    height: clamp(260px, 42vh, 380px);
   }
 }

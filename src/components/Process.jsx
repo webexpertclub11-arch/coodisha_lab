@@ -52,12 +52,13 @@ const Process = () => {
   });
 
   return (
-    <section 
+    <section
       ref={targetRef}
-      style={{ 
-        height: '400vh', 
-        position: 'relative', 
-        backgroundColor: 'var(--bg-card-alt)' 
+      style={{
+        height: '400vh',
+        position: 'relative',
+        padding: 0,          /* Override global section padding — sticky layout manages its own spacing */
+        backgroundColor: 'var(--bg-card-alt)'
       }}
     >
       <div style={{
@@ -78,7 +79,7 @@ const Process = () => {
               Practical Results for <br /> Daily Operations
             </h2>
           </div>
-          
+
           <div style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -97,15 +98,15 @@ const Process = () => {
               position: 'relative'
             }}>
               <AnimatePresence mode="wait">
-                <motion.img 
+                <motion.img
                   key={activeStep}
                   src={
                     activeStep === 0 ? "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" :
-                    activeStep === 1 ? "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" :
-                    activeStep === 2 ? "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" :
-                    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
+                      activeStep === 1 ? "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" :
+                        activeStep === 2 ? "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" :
+                          "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
                   }
-                  alt={steps[activeStep].title} 
+                  alt={steps[activeStep].title}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   initial={{ opacity: 0, scale: 1.05 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -113,7 +114,7 @@ const Process = () => {
                   transition={{ duration: 0.4 }}
                 />
               </AnimatePresence>
-              
+
               {/* Overlay Gradient for aesthetics */}
               <div style={{
                 position: 'absolute',
@@ -124,7 +125,7 @@ const Process = () => {
                 background: 'linear-gradient(to top, rgba(0,0,0,0.6), transparent)',
                 pointerEvents: 'none'
               }} />
-              
+
               <div style={{
                 position: 'absolute',
                 bottom: '1.5rem',
@@ -150,8 +151,8 @@ const Process = () => {
               {steps.map((step, idx) => {
                 const isActive = activeStep === idx;
                 return (
-                  <motion.div 
-                    key={idx} 
+                  <motion.div
+                    key={idx}
                     initial={false}
                     animate={{
                       backgroundColor: isActive ? 'var(--bg-card)' : 'transparent',
@@ -169,12 +170,12 @@ const Process = () => {
                     style={{
                       display: 'flex',
                       gap: '1rem',
-                      padding: '1.2rem', 
+                      padding: 'clamp(0.8rem, 2vw, 1.2rem)',
                       borderRadius: 'var(--radius-lg)',
                       border: '1px solid transparent',
                     }}
                   >
-                    <motion.div 
+                    <motion.div
                       animate={{
                         backgroundColor: isActive ? step.color : 'var(--bg-accent-light)',
                         color: isActive ? '#FFFFFF' : 'var(--color-text-secondary)',
@@ -182,16 +183,16 @@ const Process = () => {
                       }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
                       style={{
-                      width: '40px', // slightly smaller icon box
-                      height: '40px',
-                      borderRadius: '50%',
-                      backgroundColor: isActive ? step.color : 'var(--bg-accent-light)',
-                      color: isActive ? '#FFFFFF' : 'var(--color-text-secondary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}>
+                        width: '40px', // slightly smaller icon box
+                        height: '40px',
+                        borderRadius: '50%',
+                        backgroundColor: isActive ? step.color : 'var(--bg-accent-light)',
+                        color: isActive ? '#FFFFFF' : 'var(--color-text-secondary)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0
+                      }}>
                       {step.icon}
                     </motion.div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>

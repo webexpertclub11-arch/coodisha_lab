@@ -26,7 +26,7 @@ const Header = () => {
   ];
 
   return (
-    <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
+    <header className={`${styles.header} ${(isScrolled || mobileMenuOpen) ? styles.scrolled : ''}`}>
       <div className={`container ${styles.headerContainer}`}>
         <Link to="/" className={styles.logoLink}>
           <Logo />
@@ -40,8 +40,8 @@ const Header = () => {
                 const isActive = location.pathname === link.href;
                 return (
                   <li key={link.name}>
-                    <Link 
-                      to={link.href} 
+                    <Link
+                      to={link.href}
                       className={`${styles.navLink} ${isActive ? styles.activeLink : ''}`}
                     >
                       {link.name}
@@ -64,7 +64,7 @@ const Header = () => {
         </div>
 
         {/* Mobile Menu Toggle */}
-        <button 
+        <button
           className={styles.mobileMenuButton}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
@@ -79,8 +79,8 @@ const Header = () => {
           <ul className={styles.mobileNavList}>
             {navLinks.map((link) => (
               <li key={link.name}>
-                <Link 
-                  to={link.href} 
+                <Link
+                  to={link.href}
                   className={styles.mobileNavLink}
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -89,15 +89,15 @@ const Header = () => {
               </li>
             ))}
             <li className={styles.mobileActionGroup}>
-              <Link 
-                to="/contact" 
+              <Link
+                to="/contact"
                 className={styles.mobileLoginLink}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Log In
               </Link>
-              <Link 
-                to="/contact" 
+              <Link
+                to="/contact"
                 className="btn-primary"
                 style={{ justifyContent: 'center', width: '100%' }}
                 onClick={() => setMobileMenuOpen(false)}

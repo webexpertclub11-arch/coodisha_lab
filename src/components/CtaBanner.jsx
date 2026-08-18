@@ -51,7 +51,7 @@ const CtaBanner = () => {
           {/* Left side: Text & Actions */}
           <div style={{
             flex: '1 1 500px',
-            padding: '3rem 3.5rem',
+            padding: 'clamp(1.5rem, 5vw, 3rem) clamp(1.5rem, 5vw, 3.5rem)',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center'

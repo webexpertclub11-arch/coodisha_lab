@@ -79,9 +79,9 @@ const CaseStudies = () => {
             <div className="section-badge">
               <span>Core Capabilities</span>
             </div>
-            <h2 className="section-title" style={{ margin: 0 }}>Proven Enterprise<br/>Implementations</h2>
+            <h2 className="section-title" style={{ margin: 0 }}>Proven Enterprise<br />Implementations</h2>
           </motion.div>
-          <div style={{ display: 'none', '@media(minWidth: 768px)': { display: 'block' } }}>
+          <div className="hidden-mobile">
             <a href="#" className="btn-secondary">
               View All Case Studies
             </a>
@@ -91,7 +91,7 @@ const CaseStudies = () => {
         <div className="marquee-container">
           <div className="marquee-track">
             {[...projects, ...projects].map((project, idx) => (
-              <div 
+              <div
                 key={idx}
                 style={{
                   background: 'var(--bg-card)',
@@ -100,7 +100,8 @@ const CaseStudies = () => {
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  width: '397px', // Exactly 3 cards fit in 1256px container width with 2rem gaps
+                  width: 'clamp(280px, 80vw, 397px)', // Exactly 3 cards fit in 1256px container width with 2rem gaps
+
                   flexShrink: 0,
                   transition: 'transform 0.2s ease',
                 }}
@@ -112,15 +113,15 @@ const CaseStudies = () => {
                 }}
               >
                 {/* Preview Graphic Area */}
-                <div style={{ 
-                  height: '220px', 
+                <div style={{
+                  height: '220px',
                   backgroundColor: 'var(--bg-main)',
                   borderBottom: '1px solid var(--border-subtle)',
                   overflow: 'hidden'
                 }}>
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
+                  <img
+                    src={project.image}
+                    alt={project.title}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </div>
@@ -137,7 +138,7 @@ const CaseStudies = () => {
                   }}>
                     {project.category}
                   </div>
-                  
+
                   <h3 style={{
                     fontSize: '1.4rem',
                     fontWeight: '600',
@@ -146,7 +147,7 @@ const CaseStudies = () => {
                   }}>
                     {project.title}
                   </h3>
-                  
+
                   <p style={{
                     color: 'var(--color-text-secondary)',
                     fontSize: '0.95rem',

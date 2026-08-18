@@ -7,7 +7,7 @@ const Layout = () => {
   return (
     <>
       <Header />
-      <main style={{ minHeight: '100vh' }}>
+      <main style={{ minHeight: '100vh', paddingTop: '120px' }}>
         <Outlet />
       </main>
       <Footer />

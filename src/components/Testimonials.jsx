@@ -38,8 +38,8 @@ const trackItems = [...testimonials, ...testimonials];
 
 const Testimonials = () => {
   return (
-    <section style={{ padding: '6rem 0', position: 'relative', overflow: 'hidden' }}>
-      
+    <section style={{ padding: 'clamp(4rem, 8vw, 6rem) 0', position: 'relative', overflow: 'hidden' }}>
+
       {/* Decorative ambient blobs for glassmorphism refraction */}
       <div style={{
         position: 'absolute',
@@ -74,7 +74,7 @@ const Testimonials = () => {
             Hear directly from the technology leaders who rely on Codisha Labs to engineer their mission-critical products.
           </p>
         </div>
-        
+
         {/* Marquee Track Container */}
         <div style={{ overflow: 'hidden', padding: '1rem 0' }}>
           <style>{`
@@ -92,11 +92,11 @@ const Testimonials = () => {
               animation-play-state: paused;
             }
           `}</style>
-          
+
           <div className="testimonial-track">
             {trackItems.map((item, idx) => (
-              <motion.div 
-                key={idx} 
+              <motion.div
+                key={idx}
                 style={{
                   width: '420px', // Fixed width for marquee
                   flexShrink: 0,
@@ -113,9 +113,9 @@ const Testimonials = () => {
                   position: 'relative',
                   overflow: 'hidden'
                 }}
-                whileHover={{ 
-                  y: -10, 
-                  boxShadow: '0 30px 60px -15px rgba(15, 23, 42, 0.6), 0 0 0 1px rgba(255,255,255,0.15) inset' 
+                whileHover={{
+                  y: -10,
+                  boxShadow: '0 30px 60px -15px rgba(15, 23, 42, 0.6), 0 0 0 1px rgba(255,255,255,0.15) inset'
                 }}
               >
                 {/* Subtle top inner glow line for premium feel */}
